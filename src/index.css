@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", "Noto Serif TC", Georgia, serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-tc: "Noto Serif TC", "Cormorant Garamond", serif;
+
+  --color-alabaster: #F6F2EA;
+  --color-parchment: #EFE9DD;
+  --color-obsidian: #151210;
+  --color-cellar: #1E1916;
+  --color-amber-gold: #A66B2C;
+  --color-burnished: #C89248;
+  --color-burgundy: #6D1D2C;
+  --color-moss: #2F473E;
+  --color-ink: #1A1613;
+  --color-muted: #6A6156;
+  --color-rule: #DDD4C5;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-alabaster);
+    color: var(--color-ink);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+  }
+}
+
+.font-tc {
+  font-family: var(--font-tc);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Editorial scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #EFE9DD;
+}
+::-webkit-scrollbar-thumb {
+  background: #C4B8A5;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #A66B2C;
+}
+
+/* Subtle paper grain overlay for hero / dark cards */
+.cellar-grid-bg {
+  background-image:
+    radial-gradient(circle at 20% 0%, rgba(200, 146, 72, 0.12), transparent 45%),
+    radial-gradient(circle at 85% 90%, rgba(109, 29, 44, 0.14), transparent 50%);
+}
