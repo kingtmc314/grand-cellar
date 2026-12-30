@@ -943,15 +943,15 @@ export function App() {
         )}
       </main>
 
-      {/* Floating Comparison Dock (shown only on Catalog view so Nations, Lineages, Sake 47, Academy & Tools stay unobstructed) */}
+      {/* Floating Comparison Dock (shown only on Catalog view; mobile-safe inset-x-3!) */}
       {comparedItems.length > 0 && view === 'catalog' && (
-        <div className="fixed right-5 bottom-5 z-30 flex items-center gap-3 border border-[#C89248] bg-[#171412]/95 px-4 py-3 text-[#FAF8F4] shadow-2xl backdrop-blur-md">
-          <Scale className="h-4 w-4 text-[#C89248]" />
-          <div className="text-xs">
-            <span className="font-mono text-[10px] tracking-wider text-[#C89248] uppercase">
+        <div className="fixed inset-x-3 bottom-3 z-30 flex items-center gap-2.5 border border-[#C89248] bg-[#171412]/95 px-3.5 py-2.5 text-[#FAF8F4] shadow-2xl backdrop-blur-md sm:inset-x-auto sm:right-5 sm:bottom-5 sm:max-w-md sm:gap-3 sm:px-4 sm:py-3">
+          <Scale className="h-4 w-4 shrink-0 text-[#C89248]" />
+          <div className="min-w-0 flex-1 text-xs">
+            <span className="block font-mono text-[10px] tracking-wider text-[#C89248] uppercase">
               Comparator ({comparedItems.length}/3)
             </span>
-            <p className="max-w-[260px] truncate text-[11px] text-[#E3D8C8]">
+            <p className="truncate text-[11px] text-[#E3D8C8]">
               {comparedItems
                 .map((c) =>
                   c.name
@@ -965,7 +965,7 @@ export function App() {
           <button
             type="button"
             onClick={openComparatorTool}
-            className="bg-[#C89248] px-3 py-1.5 font-mono text-[11px] font-semibold text-[#151210] transition hover:bg-[#DBA65D]"
+            className="shrink-0 whitespace-nowrap bg-[#C89248] px-3 py-1.5 font-mono text-[11px] font-semibold text-[#151210] transition hover:bg-[#DBA65D]"
           >
             Compare Radar
           </button>
@@ -973,7 +973,7 @@ export function App() {
             type="button"
             onClick={() => setComparedItems([])}
             aria-label="Clear comparator"
-            className="p-1 text-[#9E9180] transition hover:text-[#FAF8F4]"
+            className="shrink-0 p-1 text-[#9E9180] transition hover:text-[#FAF8F4]"
           >
             <X className="h-3.5 w-3.5" />
           </button>

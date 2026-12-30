@@ -481,7 +481,7 @@ export const FlavorMapAndCompare: React.FC<FlavorMapAndCompareProps> = ({
 
             {/* Aligned Comparison Table */}
             <div className="overflow-x-auto lg:col-span-7">
-              <table className="w-full min-w-[480px] border-collapse text-left text-xs">
+              <table className="w-full min-w-[560px] border-collapse text-left text-xs">
                 <thead>
                   <tr className="border-b border-[#DDD4C5]">
                     <th className="w-28 py-3 pr-3 font-mono text-[10px] text-[#7A6F62] uppercase">

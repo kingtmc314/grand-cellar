@@ -93,46 +93,47 @@ export const AlcoholDossierModal: React.FC<AlcoholDossierModalProps> = ({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Modal Utility Bar */}
-        <div className="flex items-center justify-between border-b border-[#DDD4C5] bg-[#151210] px-5 py-3 text-[#F6F2EA]">
-          <div className="flex items-center gap-3 text-xs">
-            <span className="font-mono tracking-[0.18em] text-[#C89248] uppercase">
+        <div className="flex items-center justify-between gap-2 border-b border-[#DDD4C5] bg-[#151210] px-3.5 py-2.5 text-[#F6F2EA] sm:px-5 sm:py-3">
+          <div className="flex min-w-0 flex-1 items-center gap-2 text-xs sm:gap-3">
+            <span className="hidden shrink-0 font-mono tracking-[0.18em] text-[#C89248] uppercase sm:inline">
               SOMMELIER DOSSIER
             </span>
-            <span className="text-white/25">|</span>
+            <span className="hidden text-white/25 sm:inline">|</span>
             <button
               type="button"
               onClick={() => {
                 onClose();
                 onOpenCategoryKnowledge(item.categoryId);
               }}
-              className="inline-flex items-center gap-1.5 text-[#E5DAC8] underline-offset-4 transition hover:text-[#C89248] hover:underline"
+              className="inline-flex min-w-0 items-center gap-1.5 text-[#E5DAC8] underline-offset-4 transition hover:text-[#C89248] hover:underline"
             >
-              <BookOpen className="h-3.5 w-3.5" />
-              <span>
-                {category.name} ({category.zhName}) Guide
+              <BookOpen className="h-3.5 w-3.5 shrink-0 text-[#C89248] sm:text-current" />
+              <span className="truncate">
+                {category.name} <span className="hidden sm:inline">({category.zhName}) </span>Guide
               </span>
             </button>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
             <button
               type="button"
               onClick={() => onToggleCompare(item)}
               disabled={!isCompared && compareDisabled}
-              className={`inline-flex items-center gap-1.5 border px-3 py-1.5 text-[11px] font-medium tracking-wider uppercase transition ${
+              className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap border px-2.5 py-1.5 text-[11px] font-medium tracking-wider uppercase transition sm:px-3 ${
                 isCompared
                   ? 'border-[#C89248] bg-[#C89248] text-[#151210]'
                   : 'border-white/20 text-[#EFE9DD] hover:border-[#C89248] hover:text-[#C89248] disabled:opacity-40'
               }`}
             >
               {isCompared ? <Check className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}
-              {isCompared ? 'In Comparator' : 'Compare'}
+              <span className="sm:hidden">{isCompared ? 'Compared' : 'Compare'}</span>
+              <span className="hidden sm:inline">{isCompared ? 'In Comparator' : 'Compare'}</span>
             </button>
             <button
               type="button"
               onClick={onClose}
               aria-label="Close dossier"
-              className="flex h-8 w-8 items-center justify-center border border-white/15 text-[#EFE9DD] transition hover:border-[#C89248] hover:text-[#C89248]"
+              className="flex h-8 w-8 shrink-0 items-center justify-center border border-white/15 text-[#EFE9DD] transition hover:border-[#C89248] hover:text-[#C89248]"
             >
               <X className="h-4 w-4" />
             </button>

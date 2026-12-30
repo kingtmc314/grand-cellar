@@ -78,14 +78,14 @@ export const AlcoholCard: React.FC<AlcoholCardProps> = ({
         </div>
 
         {/* Bottom image overlay metadata */}
-        <div className="absolute bottom-3 left-3.5 right-3.5 z-[3] flex items-end justify-between text-[#F6F2EA]">
-          <div>
-            <p className="font-mono text-[10px] tracking-[0.14em] text-[#C89248] uppercase">
+        <div className="absolute bottom-3 left-3.5 right-3.5 z-[3] flex items-end justify-between gap-2 text-[#F6F2EA]">
+          <div className="min-w-0">
+            <p className="truncate font-mono text-[10px] tracking-[0.14em] text-[#C89248] uppercase">
               {item.origin.country} · {item.origin.region.split(',')[0]}
             </p>
-            <p className="mt-0.5 font-tc text-xs text-[#E3DACB]/90">{item.zhName}</p>
+            <p className="mt-0.5 truncate font-tc text-xs text-[#E3DACB]/90">{item.zhName}</p>
           </div>
-          <span className="border border-white/20 bg-[#151210]/75 px-2 py-0.5 font-mono text-[11px] tabular-nums text-[#F6F2EA] backdrop-blur-sm">
+          <span className="shrink-0 whitespace-nowrap border border-white/20 bg-[#151210]/75 px-2 py-0.5 font-mono text-[11px] tabular-nums text-[#F6F2EA] backdrop-blur-sm">
             {item.production.abv}% ABV
           </span>
         </div>
